@@ -127,9 +127,9 @@ pub(crate) fn bucket_index(topic: &TopicId, id: &NodeId, depth: usize) -> usize 
 }
 
 /// ENR key signalling the topic discovery capability.
-pub const TOPIC_DISCOVERY_ENR_KEY: &str = "td";
+pub const TOPIC_DISCOVERY_ENR_KEY: &str = "ng";
 
-/// Protocol version advertised in the `td` entry and required from peers.
+/// Protocol version advertised in the `ng` entry and required from peers.
 pub const TOPIC_DISCOVERY_VERSION: u64 = 1;
 
 /// Reports whether the record advertises a supported version of the topic discovery

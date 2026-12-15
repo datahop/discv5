@@ -19,7 +19,7 @@ runtime switch.
 |---|---|
 | Wire messages 0x07..0x0a, `total`, decode bounds | `src/rpc.rs` (`RequestBody::{RegTopic, TopicQuery}`, `ResponseBody::{RegConfirmation, TopicNodes}`) |
 | Parameters and named constants | `src/topic/params.rs`, named as in the spec; test `spec_parameters` repeats the table |
-| ENR capability `td`, service identifiers | `src/topic/mod.rs` (`TOPIC_DISCOVERY_ENR_KEY`, `supports_topic_discovery`, `topic_id`) |
+| ENR capability `ng`, service identifiers | `src/topic/mod.rs` (`TOPIC_DISCOVERY_ENR_KEY`, `supports_topic_discovery`, `topic_id`) |
 | Ad cache, waiting-time function, lower bounds | `src/topic/table.rs`, `src/topic/bound.rs` |
 | IP similarity tree | `src/topic/iptree.rs` |
 | Tickets, used-ticket memory | `src/topic/ticket.rs` |
@@ -38,12 +38,12 @@ decodes all 8, checks the fields and re-encodes them byte for byte.
 
 ## Capability and identifiers
 
-- `Discv5::new` inserts `td = 1` into the local ENR when it is missing, through
-  `Enr::insert` (the sequence number goes up). A record whose `td` is missing, undecodable or
+- `Discv5::new` inserts `ng = 1` into the local ENR when it is missing, through
+  `Enr::insert` (the sequence number goes up). A record whose `ng` is missing, undecodable or
   another version is not TopDisc-capable.
 - `topic::topic_id(name)` is SHA-256 of the UTF-8 bytes of the name. `TopicId` is the 32-byte
   hash; the API takes hashes.
-- TopDisc requests go only to `td` nodes. The service tables take only `td` nodes, from the
+- TopDisc requests go only to `ng` nodes. The service tables take only `ng` nodes, from the
   routing table and from auxiliary ENRs.
 
 ## Wire
@@ -84,7 +84,7 @@ strict decoding.
 - TOPICQUERY: NODES with the auxiliary ENRs, then TOPICNODES with up to `F_RETURN` random
   advertisers that pass the relay rule for the requester. With nothing to send, one empty
   TOPICNODES with `total = 1`.
-- Auxiliary ENRs: the first `AUX_ENR_LIMIT` listed distances, one random `td` node per
+- Auxiliary ENRs: the first `AUX_ENR_LIMIT` listed distances, one random `ng` node per
   distance from the routing table (one pass, reservoir sampling), relay rule against the
   requester.
 
@@ -93,7 +93,7 @@ strict decoding.
 - `Discv5::register_topic` starts a registration loop for the topic. Its table has
   `REG_TABLE_DEPTH` buckets with the spec's labels, `K_REGISTER` active registrars,
   `REG_STANDBY_LIMIT` standby candidates and one registrar per `/24` per bucket.
-- Candidates come from the routing table (all `td` entries, random order) and from
+- Candidates come from the routing table (all `ng` entries, random order) and from
   auxiliary ENRs, under the five rules of Advertisement Placement. The failed and overloaded
   sets keep a registrar out for the ad lifetime from its first entry (`ASKED_FAILED_TTL` /
   `OVERLOADED_TTL` at the default lifetime).
@@ -124,7 +124,7 @@ strict decoding.
 - Pass ends and the start bucket of the next pass follow Pass Transitions, including the cap
   of `SEARCH_PASS_QUERIES`, the one retry of a bucket whose queries all failed, the restart at
   bucket 0, and the back-off between `SEARCH_PASS_GAP` and `SEARCH_PASS_BACKOFF`.
-- Result Delivery: validation, per-query de-duplication, `td` check, the result filter (one
+- Result Delivery: validation, per-query de-duplication, `ng` check, the result filter (one
   delivery per `E`, once more with a higher sequence number) and the mixer
   (`SEARCH_MIX_REGISTRARS`, `SEARCH_MIX_WAIT`, rounds in first-reply order, the lone-registrar
   rule, highest sequence number wins). A pass releases all queued results when it ends and the
@@ -177,7 +177,7 @@ strict decoding.
    once delivered; the filter records a node when it is handed to the stream; a failed query
    also checks the mixer; a newer record of a node already delivered in the pass waits for the
    next pass.
-8. Seeding takes every `td` entry of the routing table, also entries in state `Disconnected`
+8. Seeding takes every `ng` entry of the routing table, also entries in state `Disconnected`
    (the crate keeps them until replaced); the failed sets bound how often a dead node is asked.
    Rust-only, not in geth: a target the service cannot send to counts as a failed query.
 
@@ -217,7 +217,7 @@ Event::TopicRegistered { topic: TopicId, registrar: NodeId }
   unread limit, dropping it ends the lookup.
 - `topic_search` reads a stream until `count` distinct advertisers or `Config::query_timeout`.
 - `send_regtopic` and `send_topic_query` are single requests to a chosen node, without the
-  `td` filter, for tools and tests.
+  `ng` filter, for tools and tests.
 - `TopicConfig` defaults are the spec's parameters; an unset or zero `reg_attempt_timeout`
   is 1.5 times `ad_lifetime`, as in geth. `Discv5::metrics().topic` counts topic
   messages, tickets issued and received, rejections sent and received, and ticket outcomes.

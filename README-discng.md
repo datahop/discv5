@@ -12,7 +12,7 @@ datahop/devp2p `ff1e30ab0` and geth at datahop/go-ethereum `topdisc` `3b8bef9e3`
 discv5 = { git = "https://github.com/datahop/discv5", branch = "topdisc", features = ["topic-discovery"] }
 ```
 
-With the feature on, the node always runs TopDisc: its ENR carries `td = 1`, it answers
+With the feature on, the node always runs TopDisc: its ENR carries `ng = 1`, it answers
 REGTOPIC and TOPICQUERY as a registrar, and the API below is available. `ConfigBuilder::topic_config`
 takes a `topic::TopicConfig`; its defaults are the spec's parameters.
 

@@ -2693,7 +2693,7 @@ mod tests {
         }
     }
 
-    // Records without `td` count for the density sample as sent, but not as ads seen: a
+    // Records without `ng` count for the density sample as sent, but not as ads seen: a
     // pass whose replies, complete or partial, held only such records is idle.
     #[tokio::test]
     async fn search_unsupported_ads_idle() {
@@ -3143,7 +3143,7 @@ mod tests {
     }
 
     /// A pass from `start` over `regs`, each answered with `sent` ads of which `usable`
-    /// pass the `td` check, or failing when `sent` is `None`.
+    /// pass the `ng` check, or failing when `sent` is `None`.
     fn run_pass(start: usize, regs: &[Enr], sent: Option<usize>, usable: usize) -> Search {
         let now = Instant::now();
         let mut pass = Search::new(TOPIC, NodeId::random(), TopicConfig::default());
@@ -3274,7 +3274,7 @@ mod tests {
         assert_eq!(read_all(&mut service, &mut rx).len(), 4);
     }
 
-    // The yield sample counts the ads before the `td` check: full replies whose ads
+    // The yield sample counts the ads before the `ng` check: full replies whose ads
     // mostly lack it move the search one bucket out.
     #[tokio::test]
     async fn search_sample_before_td() {

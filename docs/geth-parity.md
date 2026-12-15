@@ -45,7 +45,7 @@ paths are relative to `src/`. Smoke cases are those of `interop/geth-smoke.sh` (
 | #174 | — (shutdown) | `discv5.rs` `shutdown`, `TopicSearchStream`; `service/topic.rs` `search_step` | `discv5/test::shutdown_ends_searches`, `service/topic::dropped_search_ends`, `discv5::drop_closes_and_notifies`, `service/topic::stream_drives_running_search` | — |
 | #177 | Waiting-Time Lower Bound (dropped with the last ad) | `table.rs` `remove_ad` | `topic/table::expiry_order`, `topic/table::full_cache_admits_after_expiry`, `topic/table::full_cache_next_expiry`, `topic/table::topic_lower_bound_decays`, `topic/table::expired_ad_not_served_or_counted` | — |
 | #180 | Result Delivery (`SEARCH_MIX_REGISTRARS`, `SEARCH_MIX_WAIT`) | `searchfilter.rs` `SearchFilter::{mix,release}` | `topic/searchfilter::mix_releases_at_ten_registrars`, `topic/searchfilter::mix_continuous` | 1, 2 |
-| #181 | ENR Capability (`td`) | `topic/mod.rs` `TOPIC_DISCOVERY_ENR_KEY`, `supports_topic_discovery`; `discv5.rs` `Discv5::new` | — | all |
+| #181 | ENR Capability (`ng`) | `topic/mod.rs` `TOPIC_DISCOVERY_ENR_KEY`, `supports_topic_discovery`; `discv5.rs` `Discv5::new` | — | all |
 | #182 | Parameters (`C` = 1000) | `params.rs` `C`; `config.rs` | — | — |
 | #183 | Response Splitting; TopDisc Liveness | `handler/request_call.rs` `TopicRespCount::count`; `service/topic.rs` `handle_topic_response`, `topic_request_done`, `reg_outcome`, `query_outcome` | `service/topic::regtopic_closed_after_confirmation`, `service/topic::confirmation_kept_when_nodes_missing`, `service/topic::post_confirmation_timeout_keeps_registration`, `service/topic::rejection_is_not_liveness_failure`, `service/topic::confirmation_kept_when_nodes_missing (second half)`, `service/topic::failed_regtopic_keeps_aux_nodes`, `service/topic::reg_resp_limit_without_confirmation_fails`, `service/topic::topic_response_caps (REGTOPIC half)`, `service/topic::regtopic_packet_limit`, `service/topic::topic_response_caps (TOPICQUERY half)`, `service/topic::first_total_wins (TOPICQUERY half)`, `service/topic::topic_query_empty_and_failed`, `service/topic::query_partial_response`, `service/topic::query_cap_without_records_fails` | 3 |
 | #186 | Services and Service Identifiers; wire test vectors | `topic/mod.rs` `topic_id`; `rpc.rs` codec; `examples/topdisc_node.rs` `--service`/`--topic` | `interop/geth-smoke.sh (mode basic, cases 1 and 2)`, `rpc::spec_vectors_decode_encode`, `rpc::nodes_vector_unchanged` | all |
@@ -105,7 +105,7 @@ The cap still ends receipt. Tests: `service/topic.rs::query_partial_response`,
 
 The remaining differences from geth:
 
-1. **Seeding from `Disconnected` entries:** lookups and registrations take every `td` entry of
+1. **Seeding from `Disconnected` entries:** lookups and registrations take every `ng` entry of
    the routing table, also entries in state `Disconnected`, which the crate keeps until they are
    replaced (geth evicts after failed checks). The failed sets bound how often a dead node is
    asked. The spec requires no liveness check or table membership for `B(s)` (TopDisc Liveness

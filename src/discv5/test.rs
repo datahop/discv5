@@ -1393,7 +1393,7 @@ mod topic {
             .build()
     }
 
-    // `td = 1` is added to a record without it, which bumps the sequence number; a
+    // `ng = 1` is added to a record without it, which bumps the sequence number; a
     // record that has it stays as it is.
     #[tokio::test]
     async fn inserts_td_and_bumps_seq() {

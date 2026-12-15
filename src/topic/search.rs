@@ -384,7 +384,7 @@ impl<N: TopicNode> Search<N> {
 
     /// Adds the complete answer of `from` to a topic query. `ads` is the number of
     /// usable ads it carried; `sent` is its yield sample, the ads counted before the
-    /// `td` check. `from` keeps its subnet counted against its bucket's IP limit for the
+    /// `ng` check. `from` keeps its subnet counted against its bucket's IP limit for the
     /// rest of the pass.
     pub fn add_reply(
         &mut self,

@@ -744,7 +744,7 @@ impl Discv5 {
 
     /// Keeps an advertisement of the local node for `topic` alive: runs the registration
     /// walk against the registrars around the topic hash until it is stopped. The
-    /// registrars are the nodes whose record carries the `td` entry.
+    /// registrars are the nodes whose record carries the `ng` entry.
     #[cfg(feature = "topic-discovery")]
     pub fn register_topic(&self, topic: TopicId) -> Result<(), Error> {
         self.send_topic_command(ServiceRequest::RegisterTopic(topic))
